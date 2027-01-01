@@ -2,7 +2,8 @@
 # Gives a formula the version and checksums of the newest release: ./update.sh html-to-docx TurboDocx/html-to-docx-blood
 set -euo pipefail
 formula="Formula/$1.rb"
-version="$(curl -fsSL "https://api.github.com/repos/$2/releases/latest" | jq -er '.tag_name | ltrimstr("v")')"
+version="$(curl -fsSLo /dev/null -w '%{url_effective}' "https://github.com/$2/releases/latest")"
+version="${version##*/v}"
 [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
 old="$(sed -n 's/^  version "\(.*\)"$/\1/p' "$formula")"
 [ "$version" = "$old" ] && exit 0
