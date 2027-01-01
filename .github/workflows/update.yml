@@ -16,13 +16,11 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with: { persist-credentials: false }
-      - run: ./update.sh html-to-docx TurboDocx/html-to-docx-blood
       - uses: Homebrew/actions/setup-homebrew@9f1ac993836e1b79f3870fb1073857d669a65d74
+      # The action above made this checkout the tap.
+      - run: ./update.sh html-to-docx TurboDocx/html-to-docx-blood
       - name: Install and test
         run: |
-          mkdir -p "$(brew --repository)/Library/Taps/turbodocx"
-          rm -rf "$(brew --repository)/Library/Taps/turbodocx/homebrew-tap"
-          cp -r "$GITHUB_WORKSPACE" "$(brew --repository)/Library/Taps/turbodocx/homebrew-tap"
           brew install turbodocx/tap/html-to-docx
           brew test turbodocx/tap/html-to-docx
       - if: github.event_name != 'pull_request'
